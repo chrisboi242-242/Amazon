@@ -1,0 +1,109 @@
+/* THE WRAPPER */
+.feature-1 {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  background-color: #f3f3f3; /* Subtle grey background to make cards pop */
+  flex-wrap: wrap; /* Ensures it doesn't break on small screens */
+}
+
+/* THE CARDS */
+.hero-card {
+  background-color: #ffffff;
+  padding: 20px;
+  width: 320px; /* Fixed width for that uniform Amazon look */
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.hero-card:hover {
+  transform: translateY(-5px); /* Subtle lift on hover */
+}
+
+/* IMAGE CONTAINER */
+.card-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+
+.card-image img {
+  max-width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+}
+
+/* THE LINK TEXT */
+.card-link {
+  color: #007185;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: #c45500;
+  text-decoration: underline;
+}
+
+/* --- KEEP YOUR DESKTOP CODE ABOVE --- */
+
+@media (max-width: 768px) {
+  .feature-1 {
+    /* Use grid instead of flex for a perfect 2-column layout */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .hero-card {
+    /* RUTHLESS: Kill the fixed dimensions */
+    width: auto !important; 
+    height: auto !important;
+    min-height: 250px; /* Give it a consistent base height */
+    padding: 12px;
+    /* Disable the hover lift on mobile - it's annoying for touch users */
+    transition: none;
+  }
+
+  .hero-card:hover {
+    transform: none; 
+  }
+
+  .card-image {
+    height: 140px; /* Constrain image area */
+    margin-bottom: 10px;
+  }
+
+  .card-image img {
+    max-height: 120px;
+  }
+
+  .card-link {
+    font-size: 11px; /* Tighter text for smaller cards */
+  }
+}
+
+/* FOR VERY SMALL PHONES */
+@media (max-width: 400px) {
+  .feature-1 {
+    gap: 8px;
+    padding: 8px;
+  }
+  
+  .hero-card {
+    padding: 10px;
+    min-height: 220px;
+  }
+}

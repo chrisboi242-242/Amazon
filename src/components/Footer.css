@@ -1,0 +1,127 @@
+.footer-container {
+  width: 100%;
+  background-color: var(--amazon-light-blue);
+  color: white;
+  margin-top: 40px;
+}
+
+.footer-back-top {
+  background-color: #37475a;
+  padding: 15px 0;
+  text-align: center;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.footer-back-top:hover {
+  background-color: #485769;
+}
+
+.footer-links {
+  width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 40px 0;
+  gap: 20px;
+}
+
+.footer-column h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-column li {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.footer-column li:hover {
+  text-decoration: underline;
+}
+
+.footer-divider {
+  border: 0.1px solid #3a4553;
+  width: 100%;
+}
+
+.footer-bottom {
+  background-color: var(--amazon-blue);
+  padding: 30px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.footer-logo {
+  width: 80px;
+  margin-bottom: 20px;
+}
+
+.footer-legal {
+  text-align: center;
+  font-size: 12px;
+  color: #ccc;
+}
+
+.footer-legal span {
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+/* --- ADD THIS TO THE BOTTOM OF YOUR FOOTER CSS --- */
+
+@media (max-width: 1200px) {
+  .footer-links {
+    width: 100%;       /* Kill the 1200px fixed width */
+    padding: 40px 20px; /* Add some breathing room on the sides */
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-links {
+    /* Switch from 4 columns to 2 columns for tablets/large phones */
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 30px;
+  }
+
+  .footer-container {
+    margin-top: 20px; /* Less space needed on smaller screens */
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-links {
+    /* Stack everything into 1 column for small phones */
+    grid-template-columns: 1fr;
+    text-align: left; /* Keep it clean and readable */
+    padding: 30px 40px;
+  }
+
+  .footer-column {
+    border-bottom: 1px solid #3a4553; /* Add a subtle divider between categories */
+    padding-bottom: 15px;
+  }
+
+  .footer-column:last-child {
+    border-bottom: none;
+  }
+
+  .footer-column h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: white; /* Make sure titles pop */
+  }
+
+  .footer-legal span {
+    display: block; /* Stack legal links so they are easier to tap */
+    margin: 10px 0;
+  }
+}

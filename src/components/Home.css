@@ -1,0 +1,158 @@
+.home-page {
+  background-color: white;
+}
+
+/* THE SUB-NAV PILL BAR */
+.sticky-nav {
+  top: 60px; /* Assuming your main Navbar is 60px */
+  z-index: 100;
+  background-color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 25px;
+  border-bottom: 1px solid #ddd;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.pill-container { display: flex; gap: 10px; }
+.pill {
+  border: 1px solid #d5d9d9;
+  padding: 6px 15px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* THE SIDEBAR */
+.sticky-sidebar {
+  position: sticky;
+  top: 115px; /* Navbar (60px) + Sub-Nav (55px) */
+  flex: 0 0 240px;
+  margin-right: 25px;
+  height: calc(100vh - 115px);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sticky-sidebar::-webkit-scrollbar { display: none; }
+
+/* LAYOUT WRAPPER */
+.home-main-layout {
+  display: flex;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.results-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+/* CARDS */
+.product-result-card {
+  border: 1px solid #eee;
+  padding: 15px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.badge {
+  background: #CC0C39;
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+  width: fit-content;
+  margin-bottom: 10px;
+}
+
+.product-img-box {
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f8f8;
+  margin-bottom: 10px;
+}
+
+.product-img-box img { max-height: 90%; mix-blend-mode: multiply; }
+
+.price-row { display: flex; align-items: baseline; gap: 8px; }
+.current-price { font-size: 20px; font-weight: 700; }
+.list-price { font-size: 12px; color: #565959; text-decoration: line-through; }
+
+.product-title { font-size: 13px; color: #0f1111; margin-top: 5px; height: 3.2em; overflow: hidden; }
+.shop-link { color: #007185; font-size: 12px; margin-top: 10px; cursor: pointer; }
+
+/* mobile responsiveness */
+
+/* --- ADD THIS TO THE BOTTOM OF YOUR CSS FILE --- */
+
+@media (max-width: 1024px) {
+  /* THE SIDEBAR TRAP: Kill it or move it */
+  .sticky-sidebar {
+    display: none; /* Ruthless: Real Amazon hides the sidebar filters behind a button on mobile */
+  }
+
+  .home-main-layout {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* SUB-NAV: Make it scrollable instead of squished */
+  .sticky-nav {
+    top: 0; /* Adjust this if your main navbar height changes on mobile */
+    overflow-x: auto;
+    white-space: nowrap;
+    justify-content: flex-start; /* Don't space-between on tiny screens */
+    padding: 10px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .pill-container {
+    display: flex; /* Keeps them in a single row */
+  }
+
+  .pill {
+    padding: 8px 20px; /* Bigger touch target for fingers */
+    font-size: 14px;
+  }
+
+  /* THE GRID: 2 Columns is the gold standard for mobile retail */
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .product-result-card {
+    padding: 10px;
+  }
+
+  .product-img-box {
+    height: 150px; /* Smaller images for mobile */
+  }
+
+  .current-price {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Ensure the title doesn't take up too much vertical space */
+  .product-title {
+    font-size: 12px;
+    height: 2.4em; 
+  }
+  
+  .badge {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}

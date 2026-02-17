@@ -1,0 +1,39 @@
+/* The Master Layout Wrapper */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Ensures the footer stays at the bottom */
+}
+
+/* The Fixed-Width Cage */
+.main-viewport {
+  width: 1200px;
+  margin: 0 auto; /* Centers the 1200px block on the screen */
+  flex: 1; /* Pushes the footer down by taking up all available space */
+  background-color: var(--amazon-background);
+  position: relative; /* Crucial for when the product cards overlap the Hero */
+}
+
+/* Product Grid Container (From your video) */
+.product-grid-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 cards across like Amazon */
+  gap: 20px;
+  padding: 0 20px;
+  margin-top: -350px; /* This pulls the cards UP to overlap the Hero image */
+  position: relative;
+  z-index: 10;
+}
+
+/* Placeholder for pages like Orders/Cart */
+.page-placeholder {
+  padding: 40px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Temporary height so you can actually scroll to the footer */
+main {
+  padding-bottom: 50px;
+}

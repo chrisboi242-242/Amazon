@@ -1,0 +1,94 @@
+.hero {
+  background-color: #eaeded; /* The classic Amazon grey */
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.hero-banner-wrapper {
+  width: 100%;
+  /* This creates the "fade" effect into the body */
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+}
+
+.hero-image {
+  width: 100%;
+  z-index: -1;
+  margin-bottom: -300px; /* This pulls the cards UP onto the image */
+}
+
+.hero-row {
+  display: flex;
+  padding: 0 20px;
+  gap: 20px;
+  z-index: 1; /* Makes sure cards stay ABOVE the image */
+}
+
+.hero-card {
+  background: white;
+  padding: 20px;
+  flex: 1;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.feature {
+  margin: 40px 20px 20px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+/* --- KEEP YOUR DESKTOP CODE ABOVE --- */
+
+@media (max-width: 1024px) {
+  .hero-image {
+    margin-bottom: -150px; /* Reduce overlap for tablets */
+  }
+  
+  .hero-card {
+    min-height: 300px; /* Shrink height for tablets */
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-image {
+    margin-bottom: -50px; /* Almost no overlap on small screens */
+  }
+
+  .hero-row {
+    flex-direction: column; /* Stack the big cards vertically */
+    padding: 0 10px;
+    gap: 15px;
+  }
+
+  .hero-card {
+    width: 100%; /* Take up full width */
+    min-height: unset; /* Let content dictate height */
+    height: auto;
+    padding: 15px;
+  }
+
+  .hero-banner-wrapper {
+    /* Reduce the fade on mobile so the image stays visible */
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 80%, rgba(0,0,0,0) 100%);
+  }
+
+  .feature {
+    margin: 20px 10px 10px;
+    font-size: 16px; /* Slightly smaller text */
+  }
+}
+
+/* FOR VERY SMALL PHONES (iPhone SE, etc.) */
+@media (max-width: 480px) {
+  .hero-image {
+    margin-bottom: 0; /* No overlap - stack everything normally */
+  }
+  
+  .hero-row {
+    margin-top: -20px; /* Just a tiny nudge onto the image */
+  }
+}

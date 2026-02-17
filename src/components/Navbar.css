@@ -1,0 +1,169 @@
+.navbar {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--amazon-blue);
+  color: white;
+}
+
+.nav-main {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  height: 60px;
+}
+
+.nav-logo {
+  width: 100px;
+  object-fit: contain;
+  margin: 10px 20px 0 10px;
+}
+
+.nav-location {
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+/* Search Bar Styling */
+.nav-search {
+  display: flex;
+  flex: 1; /* This makes the search bar take up the middle space */
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.nav-search:focus-within {
+  box-shadow: 0 0 0 2px var(--amazon-orange);
+}
+
+.nav-search-select {
+  background-color: #f3f3f3;
+  width: 50px;
+  border: none;
+  border-right: 1px solid #ccc;
+  outline: none;
+  cursor: pointer;
+}
+
+.nav-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.nav-search-button {
+  background-color: var(--amazon-orange);
+  border: none;
+  width: 45px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Right Side Links */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.nav-link, .nav-cart {
+  text-decoration: none;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 5px;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover, .nav-cart:hover {
+  border: 1px solid white;
+}
+
+.nav-line-1 { font-size: 12px; }
+.nav-line-2 { font-size: 14px; font-weight: bold; }
+
+/* Sub Nav */
+.nav-sub {
+  display: flex;
+  background-color: var(--amazon-light-blue);
+  padding: 8px 20px;
+  gap: 15px;
+  font-size: 14px;
+}
+
+.nav-sub-item {
+  cursor: pointer;
+  padding: 5px;
+  border: 1px solid transparent;
+}
+
+.nav-sub-item:hover {
+  border: 1px solid white;
+}
+
+/* --- ADD THIS TO THE BOTTOM OF Navbar.css --- */
+
+@media (max-width: 850px) {
+  /* 1. MAKE THE SEARCH BAR STACK IN A SECOND ROW */
+  .nav-main {
+    flex-wrap: wrap; /* Allow the search bar to drop down */
+    height: auto;    /* Kill the fixed 60px height */
+    padding: 10px;
+  }
+
+  .nav-search {
+    order: 3;      /* Move search bar below logo and right links */
+    width: 100%;   /* Take up full width on its own row */
+    flex: none;    /* Stop trying to share space */
+    margin-top: 10px;
+  }
+
+  /* 2. SIMPLIFY THE LOGO AND LOCATION */
+  .nav-location {
+    display: none; /* Ruthless: Most mobile users don't need 'Deliver to' in the header */
+  }
+
+  .nav-logo {
+    margin: 5px;
+    width: 85px;  /* Slightly smaller for tight screens */
+  }
+
+  /* 3. FIX THE RIGHT SIDE */
+  .nav-right {
+    margin-left: auto; /* Push Account/Cart to the far right */
+    gap: 10px;
+  }
+
+  .nav-line-1 {
+    display: none; /* Hide 'Hello, Sign in'—on mobile, we just show the bold line or an icon */
+  }
+
+  .nav-line-2 {
+    font-size: 13px;
+  }
+
+  /* 4. MAKE THE SUB-NAV SCROLLABLE */
+  .nav-sub {
+    overflow-x: auto; /* Allow side-swiping through categories */
+    white-space: nowrap;
+    gap: 10px;
+    padding: 8px 10px;
+    scrollbar-width: none; /* Hide scrollbar for that clean look */
+  }
+
+  .nav-sub::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Kill the 'All' select box inside search—takes up too much room on small phones */
+  .nav-search-select {
+    display: none;
+  }
+}

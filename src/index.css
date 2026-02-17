@@ -1,0 +1,29 @@
+:root {
+  --amazon-blue: #131921;
+  --amazon-light-blue: #232f3e;
+  --amazon-orange: #febd69;
+  --amazon-background: #eaeded;
+  --custom-color: #YOUR_SPECIFIC_COLOR; /* REPLACE THIS */
+}
+
+/* body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--amazon-background);
+  /* This kills responsiveness - forces the width */
+  /* min-width: 1200px;
+  overflow-x: auto;
+/* } */ 
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* CRITICAL: Prevents padding from adding to width */
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden; /* Stops the horizontal wobble */
+  position: relative;
+}
